@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakia Hub - باكية هَب | مواقف السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #2e86c1;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #1a5276;
+            --success: #28b463;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding-bottom: 80px; /* مساحة للزر العائم */
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        /* الهيدر المخصص للهواتف */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            height: 70px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .logo-text .en {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-text .ar {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        /* قائمة التنقل المخصصة للهواتف */
+        .mobile-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .nav-button {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* زر القائمة الجانبية */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1100;
+            transition: var(--transition);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .side-menu.active {
+            right: 0;
+        }
+        
+        .side-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .side-menu-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+        
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .side-menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .side-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: var(--transition);
+        }
+        
+        .side-menu-item:hover {
+            background-color: #f8f9fa;
+            color: var(--accent);
+        }
+        
+        .side-menu-item i {
+            width: 24px;
+            text-align: center;
+            color: var(--secondary);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* الأزرار المعدلة للهواتف */
+        .btn {
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-call {
+            background-color: var(--success);
+        }
+        
+        .btn-call:hover {
+            background-color: #239b56;
+        }
+        
+        /* زر الاتصال الذكي المعدل للهواتف */
+        .smart-call-container {
+            position: relative;
+            width: 100%;
+            margin: 1.5rem 0;
+        }
+        
+        .main-call-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(40, 180, 99, 0.3);
+            min-height: 60px;
+        }
+        
+        .main-call-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .call-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            display: none;
+            margin-top: 8px;
+        }
+        
+        .call-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1.2rem;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+            cursor: pointer;
+            min-height: 60px;
+        }
+        
+        .call-option:last-child {
+            border-bottom: none;
+        }
+        
+        .call-option:active {
+            background-color: #f8f9fa;
+        }
+        
+        .call-option i {
+            color: var(--success);
+            font-size: 1.3rem;
+        }
+        
+        .call-option span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            font-size: 1.8rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+        
+        /* قائمة المواقف المعدلة للهواتف */
+        .parking-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .parking-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .parking-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .parking-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+        
+        .parking-card:active {
+            transform: scale(0.98);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.5rem;
+            position: relative;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+        }
+        
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .card-details {
+            margin-bottom: 1.2rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .detail-value {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .card-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: auto;
+            text-align: center;
+            background-color: #f8f9fa;
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* صفحة تفاصيل المنتج المعدلة للهواتف */
+        .product-detail {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 0;
+        }
+        
+        .back-button {
+            background-color: #f8f9fa;
+            color: var(--primary);
+            border: 1px solid #ddd;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .back-button:active {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 992px) {
+            .product-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .product-gallery {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        .gallery-main {
+            height: 280px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #999;
+            margin-bottom: 0.8rem;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .gallery-main img, .gallery-main video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-thumbs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .gallery-thumb {
+            height: 70px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+        }
+        
+        .gallery-thumb:active {
+            transform: scale(0.95);
+        }
+        
+        .gallery-thumb img, .gallery-thumb video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+        
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+        
+        @media (max-width: 768px) {
+            .product-title {
+                font-size: 1.6rem;
+            }
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .product-price {
+                font-size: 2rem;
+            }
+        }
+        
+        .product-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 480px) {
+            .product-meta {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .meta-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+        }
+        
+        .meta-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-features {
+            background-color: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+        }
+        
+        .features-list {
+            list-style-type: none;
+            margin-top: 0.8rem;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+        
+        .features-list i {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        /* صفحة رئيسية */
+        .home-page {
+            display: block;
+        }
+        
+        /* القسم الرئيسي المعدل للهواتف */
+        .hero {
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(46, 134, 193, 0.9));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 480px) {
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* الفوتر المبسط */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo .en {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-logo .ar {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        .copyright {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        
+        /* زر الاتصال العائم للهواتف */
+        .floating-call-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(40, 180, 99, 0.4);
+            z-index: 100;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .floating-call-btn:active {
+            transform: scale(0.9);
+        }
+        
+        /* تحسينات إضافية للهواتف */
+       
+        
+        /* تحسينات لمساحة اللمس */
+        @media (max-width: 768px) {
+            button, a, .parking-card, .gallery-thumb, .call-option {
+                min-height: 44px; /* الحد الأدنى لمساحة اللمس الموصى بها من Apple */
+            }
+            
+            .detail-item, .features-list li {
+                min-height: 30px;
+            }
+        }
+        
+        /* تحسينات التمرير */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* منع التكبير على حقول الإدخال في الهواتف */
+        @media (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px;
+            }
+        }
+        
+        /* تحسين عرض الفيديوهات على الهواتف */
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .hero {
+                padding: 4rem 1.5rem;
+                border-radius: 0 0 30px 30px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر المحسن للهواتف -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" id="homeLink">
+                <div class="logo-icon">
+                    <i class="fas fa-parking"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="en">Bakia Hub</span>
+                    <span class="ar">باكية هَب</span>
+                </div>
+            </a>
+            
+            <div class="mobile-nav">
+                <button class="nav-button" id="menuButton">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية -->
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <a href="#" class="side-menu-logo" id="sideMenuHomeLink">
+                <i class="fas fa-parking" style="color: var(--accent); font-size: 1.5rem;"></i>
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span style="font-weight: 800; font-size: 1.2rem;">Bakia Hub</span>
+                    <span style="font-size: 0.9rem; opacity: 0.9;">باكية هَب</span>
+                </div>
+            </a>
+            <button class="close-menu" id="closeMenuButton">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="side-menu-nav">
+            <a href="#" class="side-menu-item" id="sideMenuHome">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="side-menu-item" id="sideMenuCall">
+                <i class="fas fa-phone"></i>
+                <span>اتصل بنا</span>
+            </a>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1rem; background-color: #f8f9fa; border-radius: 10px;">
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">للشراء أو الاستفسار:</p>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="tel:01127510127" style="color: var(--success); text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-phone" style="margin-left: 5px;"></i> 0112 7510127
+                </a>
+                <a href="tel:01148918940" style="color: var(--success); text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-phone" style="margin-left: 5px;"></i> 0114 8918940
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- طبقة التعتيم للقائمة الجانبية -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app">
+        <!-- الصفحة الرئيسية -->
+        <div class="home-page" id="homePage">
+            <!-- القسم الرئيسي -->
+            <section class="hero" id="home">
+                <div class="hero-content">
+                    <h1>باكيات للبيع</h1>
+            
+                    </div>
+            </section>
+
+            <!-- قائمة المواقف -->
+            <section class="container" id="parking-list">
+                <h2 class="section-title">الباكيات المتاحة حالياً </h2>
+                
+                <div class="parking-list" id="parkingList">
+                    <!-- سيتم تحميل المواقف ديناميكياً -->
+                </div>
+            </section>
+        </div>
+
+        <!-- صفحة تفاصيل المنتج -->
+        <div class="product-detail" id="productDetail">
+            <div class="container">
+                <div class="product-header">
+                    <button class="back-button" id="backButton">
+                        <i class="fas fa-arrow-right"></i> العودة للقائمة
+                    </button>
+                    <div class="badge" id="productBadge">مميز</div>
+                </div>
+                
+                <div class="product-container">
+                    <div class="product-gallery" id="productGallery">
+                        <div class="gallery-main" id="galleryMain">
+                            <!-- سيتم عرض الصورة الرئيسية هنا -->
+                        </div>
+                        <div class="gallery-thumbs" id="galleryThumbs">
+                            <!-- سيتم عرض الصور المصغرة هنا -->
+                        </div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <h1 class="product-title" id="productTitle">موقف سيارات</h1>
+                        <div class="product-price" id="productPrice">0 ج.م</div>
+                        
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <h4>الموقع</h4>
+                                <p id="productLocation">غير محدد</p>
+                            </div>
+                            <div class="meta-item">
+                                <h4>المساحة</h4>
+                                <p id="productSize">غير محدد</p>
+                            </div>
+                            <div class="meta-item">
+                                <h4>النوع</h4>
+                                <p id="productType">غير محدد</p>
+                            </div>
+                            <div class="meta-item">
+                                <h4>التقسيط</h4>
+                                <p id="productInstallment">غير محدد</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-features">
+                            <h3>المميزات</h3>
+                            <ul class="features-list" id="productFeatures">
+                                <!-- المميزات -->
+                            </ul>
+                        </div>
+                        
+                        <div class="contact-section">
+                            <h3>للشراء أو الاستفسار</h3>
+                            <p style="color: #666; margin-bottom: 1.2rem; font-size: 0.95rem;"></p>
+                            
+                            <div class="smart-call-container" id="smartCallContainer">
+                                <button class="main-call-btn" id="mainCallBtn">
+                                    <i class="fas fa-phone"></i> اتصل بنا 
+                                </button>
+                                <div class="call-options" id="callOptions">
+                                    <a href="tel:01127510127" class="call-option" id="callOption1">
+                                        <i class="fas fa-phone"></i>
+                                        <span>0112 7510127</span>
+                                    </a>
+                                    <a href="tel:01148918940" class="call-option" id="callOption2">
+                                        <i class="fas fa-phone"></i>
+                                        <span>0114 8918940</span>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <p style="color: #666; margin-top: 1rem; font-size: 0.85rem;">قابل للتفاوض</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- زر الاتصال العائم للهواتف -->
+    <button class="floating-call-btn" id="floatingCallBtn">
+        <i class="fas fa-phone"></i>
+    </button>
+
+    <!-- الفوتر المبسط -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="en">Bakia Hub</span>
+                <span class="ar">باكية هَب</span>
+            </div>
+            <div class="copyright">
+                <p>© <span id="currentYear">2023</span> Bakia Hub. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات المواقف - 3 مواقف فقط
+        const parkingSpots = [
+            {
+                id: 1,
+                title: " جراج مغطى",
+                location: "التجمع الخامس، القاهرة الجديدة",
+                size: "6م × 3م",
+                price: 520000,
+                type: "جراج مغطى",
+                images: [
+                    "images/garage (1).jpeg",
+                    "images/garage (2).jpeg",
+                    "images/garage (3).jpeg",
+                    "images/garage (4).jpeg",
+                    "images/garage (5).jpeg",
+                    "images/garage (7).jpeg",
+                    "images/garage (8).jpeg"
+                ],
+                videos: [
+                    "images/vid1.mp4",
+                    "images/vid2.mp4"
+                ],
+                installment: "متاح (حتى 5 سنوات)",
+                
+                features: [
+                    
+                    "نظام إنذار وكاميرات مراقبة",
+                    "إضاءة LED عالية الجودة",
+                    "نظام تهوية متطور",
+                    
+                ]
+            },
+            {
+                id: 2,
+                title: "موقف سيارات عادي",
+                location: "مدينة نصر، القاهرة",
+                size: "5م × 2.5م",
+                price: 250000,
+                type: "مغطى",
+                images: [],
+                videos: [],
+                installment: "متاح (حتى 3 سنوات)",
+                badge: "متوفر",
+                features: [
+                    "موقع مركزي",
+                    "حراسة ليلية",
+                    "إضاءة كافية"
+                ]
+            },
+            {
+                id: 3,
+                title: "موقف سيارات بسيط",
+                location: "المعادي، القاهرة",
+                size: "4.5م × 2.5م",
+                price: 180000,
+                type: "مكشوف",
+                images: [],
+                videos: [],
+                installment: "غير متاح",
+                badge: "اقتصادي",
+                features: [
+                    "سعر مناسب",
+                    "موقع هادئ",
+                    "سهولة الوصول"
+                ]
+            }
+        ];
+
+        // عناصر DOM
+        const app = document.getElementById('app');
+        const homePage = document.getElementById('homePage');
+        const productDetail = document.getElementById('productDetail');
+        const parkingList = document.getElementById('parkingList');
+        const galleryMain = document.getElementById('galleryMain');
+        const galleryThumbs = document.getElementById('galleryThumbs');
+        const productTitle = document.getElementById('productTitle');
+        const productPrice = document.getElementById('productPrice');
+        const productLocation = document.getElementById('productLocation');
+        const productSize = document.getElementById('productSize');
+        const productType = document.getElementById('productType');
+        const productInstallment = document.getElementById('productInstallment');
+        const productFeatures = document.getElementById('productFeatures');
+        const productBadge = document.getElementById('productBadge');
+        const backButton = document.getElementById('backButton');
+        const homeLink = document.getElementById('homeLink');
+        const currentYearSpan = document.getElementById('currentYear');
+        
+        // عناصر القائمة الجانبية
+        const menuButton = document.getElementById('menuButton');
+        const sideMenu = document.getElementById('sideMenu');
+        const closeMenuButton = document.getElementById('closeMenuButton');
+        const overlay = document.getElementById('overlay');
+        const sideMenuHomeLink = document.getElementById('sideMenuHomeLink');
+        const sideMenuHome = document.getElementById('sideMenuHome');
+        const sideMenuCall = document.getElementById('sideMenuCall');
+        
+        // عناصر زر الاتصال الذكي
+        const mainCallBtn = document.getElementById('mainCallBtn');
+        const callOptions = document.getElementById('callOptions');
+        const callOption1 = document.getElementById('callOption1');
+        const callOption2 = document.getElementById('callOption2');
+        const floatingCallBtn = document.getElementById('floatingCallBtn');
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث السنة في الفوتر
+            currentYearSpan.textContent = new Date().getFullYear();
+            
+            // تحميل قائمة المواقف
+            loadParkingSpots();
+            
+            // إعداد مستمعي الأحداث
+            setupEventListeners();
+            
+            // إخفاء خيارات الاتصال في البداية
+            callOptions.style.display = 'none';
+        });
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // زر العودة
+            backButton.addEventListener('click', goToHome);
+            
+            // رابط الصفحة الرئيسية
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                goToHome();
+                closeSideMenu();
+            });
+            
+            sideMenuHomeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                goToHome();
+                closeSideMenu();
+            });
+            
+            sideMenuHome.addEventListener('click', function(e) {
+                e.preventDefault();
+                goToHome();
+                closeSideMenu();
+            });
+            
+            sideMenuCall.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCallOptionsModal();
+                closeSideMenu();
+            });
+            
+            // زر القائمة الجانبية
+            menuButton.addEventListener('click', openSideMenu);
+            closeMenuButton.addEventListener('click', closeSideMenu);
+            overlay.addEventListener('click', closeSideMenu);
+            
+            // زر الاتصال الرئيسي
+            mainCallBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleCallOptions();
+            });
+            
+            // زر الاتصال العائم
+            floatingCallBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showCallOptionsModal();
+            });
+            
+            // إغلاق خيارات الاتصال عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.smart-call-container') && !e.target.closest('.floating-call-btn')) {
+                    callOptions.style.display = 'none';
+                }
+            });
+            
+            // إيقاف انتشار النقر على خيارات الاتصال
+            callOption1.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            callOption2.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            // إغلاق القائمة الجانبية عند النقر على رابط خارجي
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeSideMenu();
+                    callOptions.style.display = 'none';
+                }
+            });
+        }
+
+        // فتح القائمة الجانبية
+        function openSideMenu() {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق القائمة الجانبية
+        function closeSideMenu() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // تبديل عرض خيارات الاتصال
+        function toggleCallOptions() {
+            if (callOptions.style.display === 'block') {
+                callOptions.style.display = 'none';
+            } else {
+                callOptions.style.display = 'block';
+            }
+        }
+
+        // عرض خيارات الاتصال كنافذة منبثقة
+        function showCallOptionsModal() {
+            // على الهواتف، نستخدم confirm مبسط
+            if (window.innerWidth <= 768) {
+                const userChoice = confirm('اختر رقم للاتصال:\n\nاضغط موافق للاتصال بالرقم: 0112 7510127\nأو إلغاء للاتصال بالرقم: 0114 8918940');
+                
+                if (userChoice) {
+                    window.location.href = 'tel:01127510127';
+                } else {
+                    window.location.href = 'tel:01148918940';
+                }
+            } else {
+                // على أجهزة الكمبيوتر، نستخدم alert
+                alert('اتصل بأحد الرقمين:\n\n0112 7510127\nأو\n0114 8918940');
+            }
+        }
+
+        // تحميل قائمة المواقف
+        function loadParkingSpots() {
+            parkingList.innerHTML = '';
+            
+            parkingSpots.forEach(spot => {
+                const card = document.createElement('div');
+                card.className = 'parking-card';
+                card.setAttribute('data-id', spot.id);
+                
+                // استخدام أول صورة للموقف إذا كانت متوفرة
+                let imageContent = '';
+                if (spot.images && spot.images.length > 0) {
+                    imageContent = `<div class="card-image" style="background-image: url('${spot.images[0]}')"></div>`;
+                } else {
+                    imageContent = `<div class="card-image"><i class="fas fa-car"></i></div>`;
+                }
+                
+                card.innerHTML = `
+                    ${imageContent}
+                    <div class="card-content">
+                        <h3 class="card-title">${spot.title}</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${spot.location}</span>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">المساحة:</span>
+                                <span class="detail-value">${spot.size}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">النوع:</span>
+                                <span class="detail-value">${spot.type}</span>
+                            </div>
+                        </div>
+                        <div class="card-price">${spot.price.toLocaleString()} ج.م</div>
+                    </div>
+                `;
+                
+                parkingList.appendChild(card);
+                
+                // إضافة مستمع حدث للنقر على البطاقة
+                card.addEventListener('click', function() {
+                    const spotId = parseInt(this.getAttribute('data-id'));
+                    showProductDetail(spotId);
+                });
+                
+                // إضافة تأثير اللمس للهواتف
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+
+        // عرض تفاصيل المنتج
+        function showProductDetail(productId) {
+            // البحث عن الموقف
+            const spot = parkingSpots.find(s => s.id === productId);
+            
+            if (!spot) {
+                alert('لم يتم العثور على الموقف');
+                return;
+            }
+            
+            // تحديث واجهة المنتج
+            updateProductDetail(spot);
+            
+            // إخفاء الصفحة الرئيسية وإظهار صفحة المنتج
+            homePage.style.display = 'none';
+            productDetail.style.display = 'block';
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إخفاء خيارات الاتصال
+            callOptions.style.display = 'none';
+            
+            // إغلاق القائمة الجانبية إذا كانت مفتوحة
+            closeSideMenu();
+        }
+
+        // تحديث تفاصيل المنتج
+        function updateProductDetail(spot) {
+            // تحديث البيانات الأساسية
+            productTitle.textContent = spot.title;
+            productPrice.textContent = spot.price.toLocaleString() + ' ج.م';
+            productLocation.textContent = spot.location;
+            productSize.textContent = spot.size;
+            productType.textContent = spot.type;
+            productInstallment.textContent = spot.installment;
+            productBadge.textContent = spot.badge;
+            
+            // تحديث المميزات
+            productFeatures.innerHTML = '';
+            spot.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle"></i> ${feature}`;
+                productFeatures.appendChild(li);
+            });
+            
+            // تحديث معرض الصور والفيديوهات
+            updateProductGallery(spot);
+        }
+
+        // تحديث معرض المنتج
+        function updateProductGallery(spot) {
+            galleryMain.innerHTML = '';
+            galleryThumbs.innerHTML = '';
+            
+            // دمج الصور والفيديوهات
+            const allMedia = [];
+            
+            // إضافة الصور
+            spot.images.forEach((img, index) => {
+                allMedia.push({ type: 'image', src: img, title: `صورة ${index + 1}` });
+            });
+            
+            // إضافة الفيديوهات
+            spot.videos.forEach((video, index) => {
+                allMedia.push({ type: 'video', src: video, title: `فيديو ${index + 1}` });
+            });
+            
+            // إذا كان هناك وسائط
+            if (allMedia.length > 0) {
+                // عرض الوسائط الرئيسية
+                const firstMedia = allMedia[0];
+                
+                if (firstMedia.type === 'image') {
+                    galleryMain.innerHTML = `<img src="${firstMedia.src}" alt="${firstMedia.title}" loading="lazy">`;
+                } else {
+                    galleryMain.innerHTML = `
+                        <video controls playsinline>
+                            <source src="${firstMedia.src}" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    `;
+                }
+                
+                // عرض الصور المصغرة
+                allMedia.forEach((media, index) => {
+                    const thumbElement = document.createElement('div');
+                    thumbElement.className = 'gallery-thumb';
+                    
+                    if (media.type === 'image') {
+                        thumbElement.innerHTML = `<img src="${media.src}" alt="${media.title}" loading="lazy">`;
+                    } else {
+                        thumbElement.innerHTML = `
+                            <video muted playsinline>
+                                <source src="${media.src}" type="video/mp4">
+                            </video>
+                            <div class="video-indicator">
+                                <i class="fas fa-play"></i> فيديو
+                            </div>
+                        `;
+                    }
+                    
+                    galleryThumbs.appendChild(thumbElement);
+                    
+                    // إضافة مستمع حدث للصورة المصغرة
+                    thumbElement.addEventListener('click', function() {
+                        if (media.type === 'image') {
+                            galleryMain.innerHTML = `<img src="${media.src}" alt="${media.title}">`;
+                        } else {
+                            galleryMain.innerHTML = `
+                                <video controls playsinline>
+                                    <source src="${media.src}" type="video/mp4">
+                                    متصفحك لا يدعم تشغيل الفيديو.
+                                </video>
+                            `;
+                        }
+                    });
+                });
+            } else {
+                // إذا لم تكن هناك وسائط
+                galleryMain.innerHTML = '<i class="fas fa-car"></i>';
+                galleryMain.style.display = 'flex';
+                galleryMain.style.alignItems = 'center';
+                galleryMain.style.justifyContent = 'center';
+                galleryMain.style.fontSize = '3rem';
+                galleryMain.style.color = '#999';
+            }
+        }
+
+        // الانتقال للصفحة الرئيسية
+        function goToHome() {
+            homePage.style.display = 'block';
+            productDetail.style.display = 'none';
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إخفاء خيارات الاتصال
+            callOptions.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
